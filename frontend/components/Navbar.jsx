@@ -9,6 +9,9 @@ export default function NavBar() {
   <li className="nav-item">
     <Link className="nav-link" aria-current="page" to="/Prodotti">Prodotti</Link>
   </li>
+  <li className="nav-item">
+    <Link className="nav-link" aria-current="page" to="/Carrello">Carrello</Link>
+  </li>
   <li className="nav-item dropdown">
     <a className="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Dropdown</a>
     <ul className="dropdown-menu">

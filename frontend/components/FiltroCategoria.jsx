@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Lista from "./Lista";
 
-export default function FiltroCategoria() {
+export default function FiltroCategoria({ addToCart }) {
 
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -64,7 +64,7 @@ export default function FiltroCategoria() {
             <button type="button" 
             key={category.id} 
             onClick={()=>(setSelectedCategory(category.id),  console.log(selectedCategory))} 
-            className={selectedCategory === category.name ? "btn btn-success" : "btn btn-primary" }>
+            className={selectedCategory === category.id ? "btn btn-success" : "btn btn-primary" }>
                 {category.name} {/*contenuto */}
             </button>))}
             <button type="button"  
@@ -73,7 +73,7 @@ export default function FiltroCategoria() {
                 Resetta filtro
             </button>
         </div>
-        <Lista products={prodottiFiltrati} />
+        <Lista products={prodottiFiltrati} addToCart={addToCart} />
         </>
     )
 }
