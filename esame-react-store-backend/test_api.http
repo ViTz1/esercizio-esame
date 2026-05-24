@@ -1,0 +1,105 @@
+@baseUrl = http://127.0.0.1:3333
+@sessionId = demo-session
+@token = exam-admin-token
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Meta
+GET {{baseUrl}}/api/meta
+
+### Categories
+GET {{baseUrl}}/api/categories
+
+### Products
+GET {{baseUrl}}/api/products?page=1&limit=6&sort=rating_desc
+
+### Products filtered
+GET {{baseUrl}}/api/products?search=notebook&category=notebook&sort=price_asc&page=1&limit=6
+
+### Featured products
+GET {{baseUrl}}/api/products?featured=true&limit=4
+
+### Product detail
+GET {{baseUrl}}/api/products/prd-1001
+
+### Cart
+GET {{baseUrl}}/api/cart
+X-Session-Id: {{sessionId}}
+
+### Add item to cart
+POST {{baseUrl}}/api/cart/items
+Content-Type: application/json
+X-Session-Id: {{sessionId}}
+
+{
+  "productId": "prd-1001",
+  "quantity": 1
+}
+
+### Update item quantity
+PATCH {{baseUrl}}/api/cart/items/prd-1001
+Content-Type: application/json
+X-Session-Id: {{sessionId}}
+
+{
+  "quantity": 2
+}
+
+### Apply coupon
+POST {{baseUrl}}/api/cart/coupon
+Content-Type: application/json
+X-Session-Id: {{sessionId}}
+
+{
+  "code": "STUDENT10"
+}
+
+### Checkout
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+X-Session-Id: {{sessionId}}
+
+{
+  "customer": {
+    "firstName": "Mario",
+    "lastName": "Rossi",
+    "email": "mario.rossi@example.com",
+    "phone": "3331234567",
+    "address": "Via Roma 1",
+    "city": "Torino",
+    "zip": "10100"
+  },
+  "paymentMethod": "card",
+  "notes": "Consegna al pomeriggio"
+}
+
+### Login admin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@exam.local",
+  "password": "Exam123!"
+}
+
+### Create product admin
+POST {{baseUrl}}/api/admin/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Prodotto Demo Admin",
+  "categoryId": "cat-accessori",
+  "brand": "DemoBrand",
+  "price": 99.99,
+  "stock": 10,
+  "featured": false,
+  "tags": ["demo", "admin"],
+  "shortDescription": "Prodotto creato da endpoint admin.",
+  "description": "Descrizione completa del prodotto demo creato tramite API admin.",
+  "specs": {
+    "material": "Plastica",
+    "warranty": "24 mesi"
+  }
+}

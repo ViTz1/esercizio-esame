@@ -1,0 +1,23 @@
+{
+  "name": "esame-react-store-backend",
+  "version": "1.0.0",
+  "description": "Back-end REST locale per simulazione d'esame React + Bootstrap.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "keywords": [
+    "react",
+    "bootstrap",
+    "exam",
+    "backend",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT"
+}
